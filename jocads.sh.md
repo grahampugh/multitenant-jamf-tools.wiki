@@ -4,7 +4,7 @@ The name `jocads.sh` is short for "Jamf (API) Object Copier And Deleter Script".
 
 There are no external dependencies for `jocads.sh` above those described in the common setup instructions. However, if deleting package items from an instance that has a file share distribution point, where you want to remove the actual package as well as the metadata, you will need to run `set-fileshare-distribution-point.sh` to facilitate the mounting of the DP and removal of the package. This action also requires admin rights, as it uses the `mount` command.
 
-# Important Note about copying packages
+## Important Note about copying packages
 
 `jocads.sh` does not (currently) copy packages from one instance to another - it will only copy the metadata.
 
@@ -201,7 +201,7 @@ Enter a letter from the above options:
 
 Let's explain these options in detail in the section below.
 
-### Action options
+## Action options
 
 Some types of object can only be copied if dependent items are already in place on the destination server. Here's some examples of that:
 
@@ -211,17 +211,17 @@ Some types of object can only be copied if dependent items are already in place 
 
 `jocads.sh` gives various options for handling the dependencies when copying objects. As copying objects with their dependencies can be dangerous, resulting in perhaps overwriting items you didn't intend to, you should choose this option very carefully. It may be better for the copy action to fail than to overwrite something unexpected.
 
-#### C  - [C]opy main object only - Safe Mode - will not check dependencies
+### C  - [C]opy main object only - Safe Mode - will not check dependencies
 
 The `C` option will only attempt to copy the item you chose. If any dependencies are missing, the item will fail to copy to the destination. 
 
 `jocads.sh` will attempt to perform the copy 3 times to allow for network/sync issues, but then will move on to the next item and/or server.
 
-#### Cs - [C]opy main object only - Ultra-[S]afe Mode - strips scope from object completely
+### Cs - [C]opy main object only - Ultra-[S]afe Mode - strips scope from object completely
 
 The `Cs` option is the safest mode. This also does not check for dependencies, but additionally strips out any scope from policies, App Store apps, profiles and software restrictions. This means that if an object of the same name exists on the destination server, the scope of that object will not be altered.
 
-#### Cd - [C]opy object including all dependencies - will ask to overwrite each dependency
+### Cd - [C]opy object including all dependencies - will ask to overwrite each dependency
 
 The `Cd` option checks for all dependencies and copies them over in the correct order to be able to copy the chosen object. That includes computer groups, mobile device groups, scripts, extension attributes, categories, and packages. If any of those objects already exist on the destination server, you will be prompted on whether you wish to update that object or not. 
 
@@ -280,27 +280,27 @@ Once all dependencies have been copied or skipped, the chosen item is copied (ei
    [copy_computer_group] 'GarageBand Is Installed' already exists (ID=49); updating...
 ```
 
-#### Cn - [C]opy object including all dependencies - will overwrite each dependency without interaction ([N]o confirmations!)
+### Cn - [C]opy object including all dependencies - will overwrite each dependency without interaction ([N]o confirmations!)
 
 The `Cn` option also looks for all dependencies and will overwrite any found without asking you. This should only be used where you are sure that intentional changes to previously copied items have not been made. 
 
 However, there is a safety mechanism in place where you can prevent items matching defined strings from being overwritten. See the section on Exclusion Lists below.
 
-#### Ci - [C]opy policy and force-overwrite the [i]con - will ask to overwrite each dependency
+### Ci - [C]opy policy and force-overwrite the [i]con - will ask to overwrite each dependency
 
 The `Ci` option is the same as the `Cd` option, but additionally will force the update of an icon in a policy even if the name of the source and destination icons match. 
 
-#### Cf - [C]opy object including all dependencies - will [f]orce-overwrite each dependency including protected/excluded items without interaction
+### Cf - [C]opy object including all dependencies - will [f]orce-overwrite each dependency including protected/excluded items without interaction
 
 The `Cf` option is the same as the `Cn` option, but additionally ignores the exclusion lists. This should only be used where you are absolutely sure that you want the content in the destination instance to fully match that of the source.
 
-#### D  - [D]elete object only (for packages will mount the repo and ask to delete the file)
+### D  - [D]elete object only (for packages will mount the repo and ask to delete the file)
 
 The `D` option deletes all chosen objects. It does not look for or delete dependent objects. 
 
 If you are deleting packages, and have a fileshare distribution point set up, it will mount the SMB share and delete the actual pkg as well as deleting the package object from Jamf. This requires admin rights - you will be asked to provide your admin account password. Therefore this cannot be used with a standard account. Admin rights are not required for Cloud Distribution Points.
 
-## Exclusion Lists
+# Exclusion Lists
 
 Exclusion lists allow you to prevent items matching defined strings from being overwritten. This can be useful in circumstances where there are clearly defined items that should be allowed to be left alone once they have been created, but still need to be created if they don't exist.
 
