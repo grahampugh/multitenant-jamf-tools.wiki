@@ -12,6 +12,8 @@ There are no external dependencies for `jocads.sh` above those described in the 
 
 `jocads.sh` is an interactive script, although many actions and settings can be supplied via command line arguments. For full details on usage, use the `--help` sheet. 
 
+## Select the API object type
+
 When you run the script without any parameters you will get an interactive menu, where you choose which type of object you want to perform an action on:
 
 ```
@@ -48,6 +50,8 @@ Enter a letter from the above options:
 ```
 
 Choose the letter that matches the object type, e.g. to copy or delete a computer group or groups, enter `G` (or `g` - all menus are case-insensitive).
+
+## Choose the source instance
 
 You will then be shown the instance lists, from which you select one using the associated number. Choose a list which includes the instance that contains the object(s) that you want to copy or delete - the "source" instance.
 
@@ -88,6 +92,8 @@ Enter the number of source instance from which to download API data,
 ```
 
 The first server in the list is the default, so you can just press Enter to select that one. This was designed so that organisations with a common template instance can put that instance at the top of the list and speed up the workflow. If copying from a different instance, select the associated number.
+
+## Choose the destination instance(s)
 
 Next you will be asked to choose an instance list again. This is to allow you to copy items from a server in one instance list to servers in a different list. The default list is the one you chose for the "source" instance, so if the "destination" servers are in the same list, just press Enter. Otherwise, select the number of the list you require. Alternatively, you can enter a search string. This will select the FIRST SINGLE server in the list that matches the string, e.g. if you type `mytestserver` it will choose ONLY `https://mytestserver.jamfcloud.com` from the above list.
 
@@ -136,6 +142,8 @@ Enter the number(s) of the destination JSS instance(s),
    Instance(s) : 
 ```
 
+## Select the items to copy or delete
+
 Now, the script grabs the list of objects of the chosen type from the chosen "source" server. Now you have three options:
 
 1. If you know the name of the item you want to copy or delete, enter the full name of an object to select that item.
@@ -179,6 +187,8 @@ Note how every name that matches "all", including the word "Installed", is shown
 
 Select any of the groups that you want to copy or delete, e.g. `1` for group `All 1:1`, `1 3 4 6` for groups 1, 3, 4 and 6, or `1-6` for groups 1 to 6. `ALL` can't be chosen here since this is a filtered list.
 
+## Action options
+
 You are now presented with a list of action options. This is where you select whether you want to copy or delete the item from the chosen "destination" instances.
 
 ```
@@ -199,10 +209,6 @@ Action options:
 Enter a letter from the above options: 
 ```
 
-Let's explain these options in detail in the section below.
-
-## Action options
-
 Some types of object can only be copied if dependent items are already in place on the destination server. Here's some examples of that:
 
 - A computer group contains criteria. These may include other computer groups, and/or extension attributes. You cannot copy the main computer group if those dependent groups or extension attributes are not already present on the destination server.
@@ -210,6 +216,8 @@ Some types of object can only be copied if dependent items are already in place 
 - A policy may be assigned to a category, may contain scripts and/or packages, and be scoped to or excluded from a number of computer groups. You cannot copy a policy if any of these dependencies are not already present on the destination server, including if the dependencies of the scoped or excluded computer groups are missing.
 
 `jocads.sh` gives various options for handling the dependencies when copying objects. As copying objects with their dependencies can be dangerous, resulting in perhaps overwriting items you didn't intend to, you should choose this option very carefully. It may be better for the copy action to fail than to overwrite something unexpected.
+
+Let's explain these options in detail.
 
 ### C  - [C]opy main object only - Safe Mode - will not check dependencies
 
