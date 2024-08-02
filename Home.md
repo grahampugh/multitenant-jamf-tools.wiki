@@ -8,9 +8,9 @@ These scripts are adaptations of previously internal scripts I created while wor
 
 The scripts in this repo use a common framework and specific folders. As such, the entire repo must be cloned - individual scripts will not work on their own. Specifically: 
 
-- `get-token.sh` is a common framework which is sourced by most of the other scripts.
+- `_common-framework.sh` is a common framework which is sourced by most of the other scripts.
 - `set-credentials.sh` is used to store API credentials in your Keychain which will be used for API calls in the other scripts.
-- `set-fileshare-distribution-point.sh` is used to store SMB share credentials in your Keychain which are used where a package is being uploaded to or deleted from an SMB repo.
+- `add-fsdp-credentials-to-keychain.sh` and `set-fileshare-distribution-point.sh` are used to store SMB share credentials in your Keychain which are used where a package is being uploaded to or deleted from an SMB repo (the latter script also updates the credentials in the chosen instances).
 - The folders `exclusion-lists`, `instance-lists`, `migration-tool-templates`, `slack-webhooks`, and `templates`, contain text and/or XML files required by some of the scripts. 
 
 Additionally, some of the scripts require access to additional cloned repos and tools if you wish to use them:
