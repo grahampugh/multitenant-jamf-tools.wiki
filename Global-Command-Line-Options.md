@@ -1,4 +1,6 @@
-When using most of the scripts, you can pre-select an instance list and select a single instance directly from the command line.
+When using most of the scripts, you can run the script without any parameters and you will be asked for any required values. 
+
+Alternatively, you can pre-select an instance list and select a single instance directly from the command line.
 
 To pre-select an instance list, use the `-il` option. The following would preselect the `prd` list, i.e. the `prd.txt` file:
 
