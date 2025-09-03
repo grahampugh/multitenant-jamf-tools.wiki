@@ -71,15 +71,17 @@ The most typical use case is to upload a package. To do this, the most basic opt
 
 To add a category to the package as you upload it, you can add `--category NameOfCategory`. Note that the category must exist.
 
-If your instance has more than one distribution point and you want to specify which one the package should be uploaded to, you can filter the distribution point using `--dp FILTERNAME`. For example, if you want to restrict to a DP that has `company.com` in the server FQDN, add `--dp server.com`.
+If you want to replace an existing package, add the `--replace` option. 
+
+> #### Handling File Share Distribution Points
+> 
+> If your instance has more than one File Share Distribution Point and you want to specify which one the package should be uploaded to, you can filter the distribution point using `--dp FILTERNAME`. For example, if you want to restrict to a DP that has `company.com` in the server FQDN, add `--dp server.com`.
 
 Putting all that together, you would run:
 
 ```bash
 ./jamfuploader-run.sh pkg --pkg /path/to/package.pkg --category NameOfCategory --dp company.com --replace
 ```
-
-If you want to replace an existing package, add the `--replace` option. 
 
 ### Upload package metadata but not an actual package
 
