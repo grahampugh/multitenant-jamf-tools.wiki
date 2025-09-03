@@ -61,7 +61,7 @@ Example:
 ./mdm-commands.sh --instance https://myinstance.jamfcloud.com --nointeraction
 ```
 
-## Defining actions
+# Defining actions
 
 Actions can be predefined at the command line, or selected interactively. For example, you could flush failed MDM commands on computers in a defined group non-interactively with the following command:
 
