@@ -92,6 +92,8 @@ Select from the following supported MDM commands:
 
 Depending on your selection, you may be presented with a list of computers from which you can select each one individually, e.g. `0 2 3 4`. This script does not currently support typing ranges (`2-4`) or typing `ALL`.
 
+# Examples
+
 ## Filtering computers using command line options
 
 For certain actions, you can filter computers more granularly at the command line. To select all computers in a Computer Group, run the script with the `--group` option, e.g.:
@@ -112,7 +114,7 @@ To select one or more computers using their Serial Numbers, use the `--serial` o
 ./mdm-commands.sh —-<some-action> --serial ABCD123456,ABDE234567,XWSA123456
 ```
 
-# Recovery Lock Password options
+## Recovery Lock Password options
 
 If you run the recovery lock MDM command without any parameters, a random Recovery Lock Password will be generated. This is also possible by adding the `--random-lock-password` option.
 
