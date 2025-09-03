@@ -21,7 +21,7 @@ If you pre-select an instance list but not an instance, you will be asked to sel
 Example:
 
 ```bash
-./jamfuploader-run.sh --instance-list prod <action> <action-options>
+./managed‐device‐counter.sh --instance-list prod
 ```
 
 ## Pre-select an instance
