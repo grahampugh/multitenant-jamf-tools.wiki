@@ -24,7 +24,43 @@ The parameters depend on what action you are performing. You can see all options
 
 Instances can be pre-selected, or chosen interactively when running the command.
 
-## Pre-select
+### Pre-select an instance list
+
+You can pre-select an instance list so that you aren't asked to select one. To do this, add the `-il` or `--instance-list` option, and the name of the instance list, omitting the `.txt` suffix. Remember that the instance list must be in the `instance-list` folder within the `multitenant-jamf-tools` folder unless an alternative location is specified in the AutoPkg preferences. 
+
+If you pre-select an instance list but not an instance, you will be asked to select an instance list via interactive menu.
+
+Example:
+
+```bash
+./jamfuploader-run.sh --instance-list prod <action> <action-options>
+```
+
+### Pre-select an instance
+
+You can pre-select one instance so that you aren't asked to select one. This can be done in conjunction with a pre-selected instance list, so that you can run the command non-interactively. If the instance is not in the instance list, you will be asked to select a valid instance from the list.
+
+Example:
+
+```bash
+./jamfuploader-run.sh --instance-list prod --instance https://myinstance.jamfcloud.com <action> <action-options>
+```
+
+You may also supply a URL without the script verifying that it is in a supplied instance list using the `--nointeraction` flag. Remember that the credentials for the instance need to be stored in the Keychain for it to work.
+
+Example:
+
+```bash
+./jamfuploader-run.sh --instance https://myinstance.jamfcloud.com --nointeraction <action> <action-options>
+```
+
+### Pre-select ALL instances
+
+To run the command on all instances in a specified instance list, use the `--all` option.
+
+```bash
+./jamfuploader-run.sh --instance-list prod --all <action> <action-options>
+```
 
 ## List of possible actions
 
