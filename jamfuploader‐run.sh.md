@@ -20,6 +20,12 @@ This script provides Jamf Pro API credentials to an underlying script (`jamf-upl
 
 The parameters depend on what action you are performing. You can see all options by running `jamfuploader-run.sh --help`. This will output both the help sheet of `jamf-upload.sh` and the options for `jamfuploader-run.sh` itself.
 
+## Selecting Instances
+
+Instances can be pre-selected, or chosen interactively when running the command.
+
+## Pre-select
+
 ## List of possible actions
 
 The list of possible actions is provided below. These are supplied to the command line in the form `./jamfuploader-run.sh <action> <parameters>`. Each action has a minimum set of required parameters. For details of each action and a list of required parameters, run `jamfuploader-run.sh --help`.
