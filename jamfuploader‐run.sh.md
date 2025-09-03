@@ -1,8 +1,8 @@
-## Introduction
+# Introduction
 
 `jamfuploader-run.sh` is a script for uploading items to a Jamf Pro instance using the AutoPkg framework and JamfUploader processors, without having to write AutoPkg recipes. 
 
-## Setup
+# Setup
 
 AutoPkg needs to be installed. To do this as simply as possible, I would recommend following the instructions in the [README](https://github.com/grahampugh/AutoPkgSetup) file of the [AutoPkgSetup](https://github.com/grahampugh/AutoPkgSetup) repo to get the `autopkg-setup.sh` file downloaded. 
 
@@ -14,17 +14,17 @@ Once installed, add the `jamf-upload` repo using the following command:
 autopkg repo-add grahampugh/jamf-upload
 ``` 
 
-## Usage
+# Usage
 
 This script provides Jamf Pro API credentials to an underlying script (`jamf-upload.sh`). The actions that wish to be performed must be supplied at the command line using parameters. Instance selection is possible either interactively, or using parameters.
 
 The parameters depend on what action you are performing. You can see all options by running `jamfuploader-run.sh --help`. This will output both the help sheet of `jamf-upload.sh` and the options for `jamfuploader-run.sh` itself.
 
-## Selecting Instances
+# Selecting Instances
 
 Instances can be pre-selected, or chosen interactively when running the command.
 
-### Pre-select an instance list
+## Pre-select an instance list
 
 You can pre-select an instance list so that you aren't asked to select one. To do this, add the `-il` or `--instance-list` option, and the name of the instance list, omitting the `.txt` suffix. Remember that the instance list must be in the `instance-list` folder within the `multitenant-jamf-tools` folder unless an alternative location is specified in the AutoPkg preferences. 
 
@@ -36,7 +36,7 @@ Example:
 ./jamfuploader-run.sh --instance-list prod <action> <action-options>
 ```
 
-### Pre-select an instance
+## Pre-select an instance
 
 You can pre-select one instance so that you aren't asked to select one. This can be done in conjunction with a pre-selected instance list, so that you can run the command non-interactively. If the instance is not in the instance list, you will be asked to select a valid instance from the list.
 
@@ -54,7 +54,7 @@ Example:
 ./jamfuploader-run.sh --instance https://myinstance.jamfcloud.com --nointeraction <action> <action-options>
 ```
 
-### Pre-select ALL instances
+## Pre-select ALL instances
 
 To run the command on all instances in a specified instance list, use the `--all` option.
 
@@ -62,7 +62,7 @@ To run the command on all instances in a specified instance list, use the `--all
 ./jamfuploader-run.sh --instance-list prod --all <action> <action-options>
 ```
 
-## List of possible actions
+# List of possible actions
 
 The list of possible actions is provided below. These are supplied to the command line in the form `./jamfuploader-run.sh <action> <parameters>`. Each action has a minimum set of required parameters. For details of each action and a list of required parameters, run `jamfuploader-run.sh --help`.
 
@@ -101,9 +101,9 @@ The list of possible actions is provided below. These are supplied to the comman
     teams
     unusedpkgclean
 
-## Examples
+# Examples
 
-### Upload a package
+## Upload a package
 
 The most typical use case is to upload a package. To do this, the most basic option is to run a command like as follows:
 
@@ -125,7 +125,7 @@ Putting all that together, you would run:
 ./jamfuploader-run.sh pkg --pkg /path/to/package.pkg --category NameOfCategory --dp company.com --replace
 ```
 
-### Upload package metadata but not an actual package
+## Upload package metadata but not an actual package
 
 If your organisation has local file share distribution points, you may have a separate mechanism for putting the package in the DP, but still need to add the package metadata so that it shows in Jamf. To do this you can use the `pkgdata` option. No package path is required, instead you provide the package name. If you provide the path to a package, the package name will be extracted and used. Example:
 
@@ -133,7 +133,7 @@ If your organisation has local file share distribution points, you may have a se
 ./jamfuploader-run.sh pkgdata --pkg package.pkg --category NameOfCategory --replace
 ```
 
-### Get a list of objects
+## Get a list of objects
 
 You can obtain a list of all objects of a specific type, which can be outputted to a file for reporting or troubleshooting purposes. As an example, this command will download a list of all computer profiles and output it to a JSON file in the Downloads directory with the name `<instance>-os_x_configuration_profiles.json`:
 
@@ -181,7 +181,7 @@ Here is a list of all possible objects that can be read from which lists may be 
     script
     volume_purchasing_location
 
-### Download all objects of a particular type
+## Download all objects of a particular type
 
 Similar to above, you can download the full XML or JSON for every object of a specific type. For scripts, script-based extension attributes, and configuration profiles, the payload is also extracted into its own file. 
 
