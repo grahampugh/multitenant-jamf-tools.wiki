@@ -1,20 +1,65 @@
-`jamfuploader-run.sh` is a wrapper script for uploading items to a Jamf Pro instance using the AutoPkg framework and JamfUploader processors, without having to write AutoPkg recipes. This script is itself a wrapper over the script `jamf-upload.sh` which is in the `grahampugh/jamf-upload` GitHub repo.
+## Introduction
+
+`jamfuploader-run.sh` is a script for uploading items to a Jamf Pro instance using the AutoPkg framework and JamfUploader processors, without having to write AutoPkg recipes. 
 
 ## Setup
 
 AutoPkg needs to be installed. To do this as simply as possible, I would recommend following the instructions in the [README](https://github.com/grahampugh/AutoPkgSetup) file of the [AutoPkgSetup](https://github.com/grahampugh/AutoPkgSetup) repo to get the `autopkg-setup.sh` file downloaded. 
 
-This command should configure things appropriately for use with `jamfuploader-run.sh` - it will install the Xcode Command Line Tools if not installed (to give you the `git` command), install AutoPkg, and add the `grahampugh/jamf-upload` repo:
+Alternatively, as a bare minimum, install the latest version of AutoPkg using the installer package available on the [AutoPkg Releases](https://github.com/autopkg/autopkg/releases) page. 
+
+Once installed, add the `jamf-upload` repo using the following command:
 
 ```
-./autopkg-setup.sh --jamf-uploader-repo
-```
-
-You can optionally configure JamfUploader to work with AutoPkg recipes during the installation. For details on how, run `./autopkg-setup.sh --help`. But this is not necessary for use with `jamfuploader-run.sh`.
+autopkg repo-add grahampugh/jamf-upload
+``` 
 
 ## Usage
 
-This script basically injects the Jamf Pro URL and credentials into a `jamf-upload.sh` run. Therefore, it currently requires adding parameters to the command line, but can still be used semi-interactively to select which instance(s) to act on. As such, the parameters depend on what you are uploading. You can see all options by running `jamfuploader-run.sh --help`. This will output both the help sheet of `jamf-upload.sh` and the options for `jamfuploader-run.sh` itself. 
+This script provides Jamf Pro API credentials to an underlying script (`jamf-upload.sh`). The actions that wish to be performed must be supplied at the command line using parameters. Instance selection is possible either interactively, or using parameters.
+
+The parameters depend on what action you are performing. You can see all options by running `jamfuploader-run.sh --help`. This will output both the help sheet of `jamf-upload.sh` and the options for `jamfuploader-run.sh` itself.
+
+## List of possible actions
+
+The list of possible actions is provided below. These are supplied to the command line in the form `./jamfuploader-run.sh <action> <parameters>`. Each action has a minimum set of required parameters. For details of each action and a list of required parameters, run `jamfuploader-run.sh --help`.
+
+    account
+    apiclient
+    apirole
+    category
+    delete | objdelete | objectdelete
+    group | computergroup
+    groupdelete | computergroupdelete
+    mobiledevicegroup
+    profile | computerprofile
+    mobiledeviceprofile
+    ea | extensionattribute | computerextensionattribute
+    eapopup | eapopupadjuster
+    icon
+    jira
+    logflush
+    macapp
+    mobiledeviceapp
+    msu | managedsoftwareupdateplan
+    obj | object | classicobj
+    patch
+    pkg | package
+    pkgdata
+    pkgclean
+    pkgcalc | packagerecalculate
+    policy
+    policydelete
+    policyflush
+    read
+    restriction | softwarerestriction
+    scope
+    script
+    slack
+    teams
+    unusedpkgclean
+
+## Examples
 
 ### Upload a package
 
@@ -36,10 +81,68 @@ Putting all that together, you would run:
 
 If you want to replace an existing package, add the `--replace` option. 
 
-### Uploading package metadata but not an actual package
+### Upload package metadata but not an actual package
 
 If your organisation has local file share distribution points, you may have a separate mechanism for putting the package in the DP, but still need to add the package metadata so that it shows in Jamf. To do this you can use the `pkgdata` option. No package path is required, instead you provide the package name. If you provide the path to a package, the package name will be extracted and used. Example:
 
 ```bash
 ./jamfuploader-run.sh pkgdata --pkg package.pkg --category NameOfCategory --replace
+```
+
+### Get a list of objects
+
+You can obtain a list of all objects of a specific type, which can be outputted to a file for reporting or troubleshooting purposes. As an example, this command will download a list of all computer profiles and output it to a JSON file in the Downloads directory with the name `<instance>-os_x_configuration_profiles.json`:
+
+```bash 
+./jamfuploader-run.sh read --type os_x_configuration_profile --list --output ~/Downloads
+```
+
+Here is a list of all possible objects that can be read from which lists may be created:
+
+    account_user
+    account_group
+    advanced_computer_search
+    advanced_mobile_device_search
+    api_client
+    api_role
+    app_installers_deployment
+    app_installers_title
+    category
+    cloud_ldap
+    computer
+    computer_extension_attribute
+    computer_group
+    computer_prestage
+    configuration_profile
+    distribution_point
+    dock_item
+    enrollment_customization
+    ldap_server
+    mac_application
+    managed_software_updates_available_updates
+    managed_software_updates_plans
+    managed_software_updates_update_statuses
+    mobile_device
+    mobile_device_application
+    mobile_device_extension_attribute
+    mobile_device_group
+    mobile_device_prestage
+    network_segment
+    package
+    patch_policy
+    patch_software_title
+    os_x_configuration_profile
+    policy
+    restricted_software
+    script
+    volume_purchasing_location
+
+### Download all objects of a particular type
+
+Similar to above, you can download the full XML or JSON for every object of a specific type. For scripts, script-based extension attributes, and configuration profiles, the payload is also extracted into its own file. 
+
+As an example, this command will download all computer profiles and output each one to a XML file in the Downloads directory, with the name `<instance>-os_x_configuration_profiles-<Object Name>.xml`, and extract each embedded profile into `<instance>-os_x_configuration_profiles-<Object Name>.mobileconfig`:
+
+```bash 
+./jamfuploader-run.sh read --type os_x_configuration_profile --all --output ~/Downloads
 ```
