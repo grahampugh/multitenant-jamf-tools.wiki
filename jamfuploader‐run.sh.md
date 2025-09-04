@@ -1,6 +1,6 @@
 # Introduction
 
-`jamfuploader-run.sh` is a script for uploading items to a Jamf Pro instance using the AutoPkg framework and JamfUploader processors, without having to write AutoPkg recipes. 
+JamfUploader-Run is a script for uploading items to a Jamf Pro instance using the AutoPkg framework and JamfUploader processors, without having to write AutoPkg recipes. 
 
 # Setup
 
