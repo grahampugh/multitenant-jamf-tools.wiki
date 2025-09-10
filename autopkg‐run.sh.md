@@ -24,7 +24,7 @@ Instances can be chosen interactively when running the script. However, you may 
 
 ## Interactive selection
 
-To choose interactively, run the tool without any instance parameters:
+To interactively select the instance list and instances, run the tool without any instance parameters. You will be first asked to select one or more instance lists, and then asked to select the instances you wish to act upon:
 
 ```bash
 ./autopkg-run.sh --recipe SomeRecipe.jamf
