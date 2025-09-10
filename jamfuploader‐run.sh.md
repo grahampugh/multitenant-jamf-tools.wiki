@@ -22,7 +22,7 @@ The parameters depend on what action you are performing. You can see all options
 
 # Selecting Instances
 
-Instances can be pre-selected, or chosen interactively when running the command.
+Instances can be chosen interactively when running the script. However, you may also specify the instances using command line parameters if desired.
 
 ## Pre-select an instance list
 
