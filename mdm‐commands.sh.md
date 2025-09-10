@@ -25,7 +25,11 @@ This tool does not have any external dependencies. Instances and actions can be 
 
 # Selecting Instances
 
-Instances can be pre-selected, or chosen interactively when running the command. To choose interactively, run the tool without any parameters:
+Instances can be chosen interactively when running the script. However, you may also specify the instances using command line parameters if desired.
+
+## Interactive selection
+
+To choose interactively, run the tool without any parameters:
 
 ```bash
 ./mdm-commands.sh
