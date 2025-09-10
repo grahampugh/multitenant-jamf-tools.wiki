@@ -6,11 +6,17 @@ Managed Device Counter reports back a count of all managed and unmanaged compute
 
 Managed Device Counter does not have any external dependencies.
 
-To use the script interactively, run the command `./managed-device-counter.sh`.
-
 # Selecting Instances
 
 Instances can be chosen interactively when running the script. However, you may also specify the instances using command line parameters if desired.
+
+## Interactive selection
+
+To interactively select the instance list and instances, run the tool without any instance parameters. You will be first asked to select one or more instance lists, and then asked to select the instances you wish to act upon:
+
+```bash
+./managed-device-counter.sh
+```
 
 ## Pre-select an instance list
 
