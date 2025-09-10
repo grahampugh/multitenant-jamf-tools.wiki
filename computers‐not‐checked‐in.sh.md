@@ -7,7 +7,7 @@ The Computers Not Checked In script counts the number of computers who have not 
 This script relies on the appropriate Smart Group existing in the instances that are to be queried. This can be quickly achieved using the following [JamfUploader-Run](https://github.com/grahampugh/multitenant-jamf-tools/wiki/jamfuploader%E2%80%90run.sh) command, which will create the group for the number of days specified with the `DAYS_AGO` key at the end of the line (in this example, 7 days):
 
 ```bash
-    ./jamfuploader-run.sh computergroup --template templates/SmartGroup-LastCheckIn.xml --name "Computer Not Checked in for %DAYS_AGO% Days" --key DAYS_AGO=7
+./jamfuploader-run.sh computergroup --template templates/SmartGroup-LastCheckIn.xml --name "Computer Not Checked in for %DAYS_AGO% Days" --key DAYS_AGO=7
 ```
 
 Once the group has been created on all desired instances, run the Computers Not Checked In script for the appropriate number of days as follows:
@@ -19,6 +19,14 @@ Once the group has been created on all desired instances, run the Computers Not 
 # Selecting Instances
 
 Instances can be chosen interactively when running the script. However, you may also specify the instances using command line parameters if desired.
+
+## Interactive selection
+
+To interactively select the instance list and instances, run the tool without any instance parameters. You will be first asked to select one or more instance lists, and then asked to select the instances you wish to act upon:
+
+```bash
+./computers-not-checked-in.sh <DAYS_AGO>
+```
 
 ## Pre-select an instance list
 
