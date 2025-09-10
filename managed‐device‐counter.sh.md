@@ -10,7 +10,7 @@ To use the script interactively, run the command `./managed-device-counter.sh`.
 
 # Selecting Instances
 
-Instances can be pre-selected, or chosen interactively when running the command.
+Instances can be chosen interactively when running the script. However, you may also specify the instances using command line parameters if desired.
 
 ## Pre-select an instance list
 
