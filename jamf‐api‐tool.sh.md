@@ -58,7 +58,7 @@ Example:
 
 ## Pre-select ALL instances
 
-To run the command on all instances in a specified instance list, use the `--all-instances` option (NOT `--all`, as this is a reserved parameter in the underlying script.
+To run the command on all instances in a specified instance list, use the `--all-instances` option (NOT `--all`, as this is a reserved parameter in the underlying script).
 
 ```bash
 ./jamf-api-tool.sh --instance-list prod --all-instances
@@ -164,9 +164,17 @@ Please choose the action to be performed on Packages:
 4) List and delete unused packages
 5) Search packages by name
 6) Search and delete packages by name
+7) Delete packages from a CSV
 ```
 
-The above options are largely self-explanatory. Option 2 creates a CSV.
+The above options are largely self-explanatory.
+
+If a fileshare distribution point is found in the instance, the script will attempt to find the credentials in your Keychain. These must have been added as per the instructions in [Installation-and-Setup](https://github.com/grahampugh/multitenant-jamf-tools/wiki/1.-Installation-and-Setup#setting-credentials-for-an-smb-server).
+
+### Delete packages from a CSV 
+
+All options create a CSV. You may edit the CV by deleting rows for packages you wish to keep, and then use option 10 to delete the packages still in the CSV. 
+
 
 ## Policies
 
