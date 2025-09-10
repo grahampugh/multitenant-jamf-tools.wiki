@@ -22,6 +22,14 @@ This script provides Jamf Pro API credentials to `autopkg run` commands. Recipes
 
 Instances can be chosen interactively when running the script. However, you may also specify the instances using command line parameters if desired.
 
+## Interactive selection
+
+To choose interactively, run the tool without any instance parameters:
+
+```bash
+./autopkg-run.sh --recipe SomeRecipe.jamf
+```
+
 ## Pre-select an instance list
 
 You can pre-select an instance list so that you aren't asked to select one. To do this, add the `-il` or `--instance-list` option, and the name of the instance list, omitting the `.txt` suffix. Remember that the instance list must be in the `instance-list` folder within the `multitenant-jamf-tools` folder unless an alternative location is specified in the AutoPkg preferences. 
