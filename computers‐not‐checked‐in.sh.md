@@ -18,7 +18,7 @@ Once the group has been created on all desired instances, run the Computers Not 
 
 # Selecting Instances
 
-Instances can be pre-selected, or chosen interactively when running the command.
+Instances can be chosen interactively when running the script. However, you may also specify the instances using command line parameters if desired.
 
 ## Pre-select an instance list
 
