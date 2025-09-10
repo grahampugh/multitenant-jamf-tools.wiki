@@ -26,6 +26,14 @@ The parameters depend on what action you are performing. You can see all options
 
 Instances can be chosen interactively when running the script. However, you may also specify the instances using command line parameters if desired.
 
+## Interactive selection
+
+To interactively select the instance list and instances, run the tool without any instance parameters. You will be first asked to select one or more instance lists, and then asked to select the instances you wish to act upon:
+
+```bash
+./jamf-api-tool.sh
+```
+
 ## Pre-select an instance list
 
 You can pre-select an instance list so that you aren't asked to select one. To do this, add the `-il` or `--instance-list` option, and the name of the instance list, omitting the `.txt` suffix. Remember that the instance list must be in the `instance-list` folder within the `multitenant-jamf-tools` folder unless an alternative location is specified in the AutoPkg preferences. 
