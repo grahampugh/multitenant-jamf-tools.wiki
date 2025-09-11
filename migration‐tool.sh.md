@@ -12,13 +12,13 @@ Migration Tool can be used interactively, or command line arguments can be suppl
 
 To use interactively, run the command without any arguments:
 
-```bash
+```
 ./migration-tool.sh
 ```
 
 You will be presented with an initial menu, which asks you whether you want to archive any existing XML files. This is asked in case you wish to use cached downloaded content from a previous run. If you haven't run this script before, you can ignore this question (press enter or press N+enter), but if you haven't run it for a while, it's safer to archive the old content.
 
-```bash
+```
 
    -----------------------
      Jamf Migration Tool
@@ -32,7 +32,7 @@ Do you wish to archive existing xml files? (Y/N) :
 
 Next you are presented with the main options of the script.
 
-```bash
+```
 =========
 Main Menu
 =========
@@ -54,7 +54,7 @@ Select `Download config from template JSS`. You will be asked to select the inst
 
 Next, you are presented with a list of possible endpoints that will be downloaded. By default, all objects from all listed endpoints will be downloaded, but you are given the opportunity to select a single endpoint by entering it into the prompt.
 
-```bash
+```
 Possible endpoints:
 
 policies
@@ -94,7 +94,7 @@ If you only want to download scripts, for example, type `scripts` and press Ente
 
 Next, you are asked if you want to download a more minimal selection of endpoints. For an explanation of these options, read the subsequent sections on Migration Tool Templates. Otherwise, to download everything, press Enter again:
 
-```bash
+```
 Type I for iOS only, or L for limited download, or enter to download everything : 
 ```
 
@@ -104,7 +104,7 @@ Sit back or make a coffee while everything downloads.
 
 Once content has been downloaded, you can upload it to a new instance. As with the download option, the default is to upload everything, but you can select a single endpoint to copy by entering the name of the endpoint:
 
-```bash
+```
 Possible endpoints
 advancedcomputersearches
 advancedmobiledevicesearches
@@ -130,19 +130,20 @@ If you only want to upload items of one specific API endpoint, enter it here :
 ```
 
 Next, you are asked if you want to upload a more minimal selection of endpoints. For an explanation of these options, read the subsequent sections on Migration Tool Templates. Otherwise, to upload everything, press Enter again:
-```bash
+
+```
 Type I for iOS only, or L for limited upload after a limited wipe :
 ```
 
 Next, you are asked whether you wish to overwrite existing items on the destination instance. If you select N (no), any existing item of the same name as you are uploading will not be replaced, but any items not found will be created. If you select Y (yes), any existing items will be replaced.
 
-```bash
+```
 Do you want to overwrite existing items on destination instance? (Y/N) : 
 ```
 
 Next you are asked whether you want to wipe the destination instance prior to uploading the content. This is the same as running the `3) Wipe JSS instance` option at the first menu. Selecting this option ensures any unwanted content is removed prior to uploading the required content - most useful for a training instance.
 
-```bash
+```
 Do you want to wipe the destination instance prior to uploading? (Y/N) : 
 ``` 
 
@@ -160,7 +161,8 @@ The endpoints that are affected by running Migration Tool are determined using t
 - `read_limited.txt` - This is the "limited" list used if selecting the `L for limited download` option when downloading.
 - `wipe_all.txt` - This is the standard list used when running `3) Wipe JSS instance` and if selecting `wipe the destination instance prior to uploading` prior to uploading to a destination instance.
 - `write_all.txt` - This is the standard list used when running `2) Upload config to destination JSS instance`.
-- `write_ios.txt` - This is a limited list used if creating an iOS-only instance, so all computers-related content is omitted.
+- `write_ios.txt` - This is a limited list used if creating an iOS-only instance, so all computers-related content is omitted. It is used when selecting the `I for iOS only` option.
+- `write_limited.txt` - This is the "limited" list used if selecting the `L for limited upload` option when uploading.
 
-You'll notice above that the `computergroups` and `mobiledevicegroups` endpoints are repeated in the `write` and `wipe` lists. This is intentional - when uploading smart groups, they will fail to upload if dependent groups in the criteria are not yet present. Migration Tool attempts a "brute force" update by just repeating the uploads until all possible dependent groups have been created so that the groups depending on them can successfully upload at the next pass. If you are not using nested smart groups, or conversely are using highly nested groups, you can tweak the number of repeats - refer to the Migration Tool Templates section below.
+You'll notice above that the `computergroups` and `mobiledevicegroups` endpoints are repeated in the `write` and `wipe` lists. This is intentional - when uploading smart groups, they will fail to upload if dependent groups in the criteria are not yet present. Migration Tool attempts a "brute force" update by just repeating the uploads until all possible dependent groups have been created so that the groups depending on them can successfully upload at the next pass. If you are not using nested smart groups, or conversely are using highly nested groups that might require a higher number of repeats, you can tweak the number of repeats in the list. 
 
